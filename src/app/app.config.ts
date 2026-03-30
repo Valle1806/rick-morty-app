@@ -6,6 +6,8 @@ import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 
 import { routes } from './app.routes';
+import { CharacterRepository } from './core/repositories/character.repository';
+import { CharacterHttpService } from './core/services/character-http.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,6 +23,10 @@ export const appConfig: ApplicationConfig = {
     // Cliente HTTP usando Fetch API, necesario para que las peticiones funcionen en el entorno de Node/SSR
     provideHttpClient(withFetch()),
 
+    { 
+      provide: CharacterRepository, 
+      useClass: CharacterHttpService 
+    },
     // Infraestructura base de NgRx. Se deja vacío para definir reducers de negocio más adelante
     provideStore({}, {}),
 
