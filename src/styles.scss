@@ -1,5 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
-@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Space+Grotesk:wght@300;500;700;900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Creepster&family=Space+Grotesk:wght@300;500;700;900&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -15,32 +15,37 @@
 
   body {
     @apply bg-[#020617] text-slate-100 antialiased selection:bg-[#97ce4c] selection:text-black;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: "Space Grotesk", sans-serif;
   }
 
   /* tipografía para encabezados y branding */
-  h1, h2, h3, .font-rick {
-    font-family: 'Creepster', cursive;
+  h1,
+  h2,
+  h3,
+  .font-rick {
+    font-family: "Creepster", cursive;
     @apply text-[#97ce4c] normal-case tracking-wider leading-none;
     text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
   }
 
   /* Implementación de scrollbar personalizada */
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { @apply bg-slate-950; }
-  ::-webkit-scrollbar-thumb { 
-    @apply bg-slate-700 rounded-full border-2 border-slate-950 hover:bg-[#97ce4c]; 
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full border-2 border-slate-950 hover:bg-[#97ce4c];
   }
 }
 
 @layer components {
-  
   /* Contenedores globales de layout */
   .main-container {
     @apply container mx-auto px-4 py-8 md:py-16;
   }
 
-  /*Tarjetas con estética Neo-Brutalista */
   .card-comic {
     @apply bg-slate-900 border-4 border-slate-800 rounded-[1.5rem] overflow-hidden 
            transition-all duration-200 relative
@@ -50,34 +55,48 @@
   }
 
   /* Componentes de acción global */
-  .btn-portal {
-    @apply bg-[#97ce4c] text-black font-black uppercase px-8 py-3 rounded-2xl
+  .btn-portal-base {
+    @apply bg-[#97ce4c] text-black font-black uppercase rounded-2xl
            border-b-4 border-emerald-700 transition-all flex items-center justify-center gap-2
            active:border-b-0 active:translate-y-1 
            hover:bg-[#bef264] disabled:opacity-20 disabled:grayscale 
            disabled:translate-y-0 disabled:border-b-0;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: "Space Grotesk", sans-serif;
   }
 
-  /* Paneles de navegación y feedback */
+
+  .btn-portal {
+    @apply btn-portal-base px-8 py-3;
+  }
+
+  .btn-portal-sm {
+    @apply btn-portal-base px-4 py-2 text-sm;
+  }
+
   .terminal-panel {
     @apply bg-slate-950/50 border-4 border-slate-800 rounded-[2rem] p-6
            shadow-[6px_6px_0px_0px_rgba(30,41,59,1)];
   }
 
-  /* Motor de carga asíncrona: Portal */
   .portal-loader-wrapper {
     @apply flex flex-col items-center justify-center min-h-[400px];
 
     .portal-ring {
       @apply w-32 h-32 rounded-full relative;
-      background: radial-gradient(circle, #97ce4c 20%, #f0e130 50%, #208d28 80%);
+      background: radial-gradient(
+        circle,
+        #97ce4c 20%,
+        #f0e130 50%,
+        #208d28 80%
+      );
       filter: blur(2px);
       box-shadow: 0 0 40px rgba(151, 206, 76, 0.4);
-      animation: portal-spin 2s linear infinite, portal-morph 3s ease-in-out infinite;
+      animation:
+        portal-spin 2s linear infinite,
+        portal-morph 3s ease-in-out infinite;
 
       &::after {
-        content: '';
+        content: "";
         @apply absolute inset-4 bg-[#020617] rounded-full;
         filter: blur(8px);
       }
@@ -91,14 +110,22 @@
   /* Indicadores de estado dinámico */
   .status-badge {
     @apply flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase bg-black/40 border border-slate-700 inline-flex;
-    
-    .dot { @apply w-2 h-2 rounded-full; }
-    &.alive .dot { @apply bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]; }
-    &.dead .dot { @apply bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]; }
-    &.unknown .dot { @apply bg-slate-500; }
+
+    .dot {
+      @apply w-2 h-2 rounded-full;
+    }
+    &.alive .dot {
+      @apply bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)];
+    }
+    &.dead .dot {
+      @apply bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)];
+    }
+    &.unknown .dot {
+      @apply bg-slate-500;
+    }
   }
 
-  /* Estilo específico para el botón de la tarjeta (el azul/verde de la imagen) */
+  /* Estilo específico para el botón de la tarjeta */
   .btn-action {
     @apply w-full py-2 px-4 rounded-xl font-bold text-xs uppercase transition-all
            border-2 border-slate-700 bg-slate-800/50 text-[#00b0c8]
@@ -115,15 +142,24 @@
   }
 }
 
-/* Definición de Keyframes para animaciones de UI */
+/* Definición de Keyframes para animaciones */
 @keyframes portal-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes portal-morph {
-  0%, 100% { border-radius: 50% 50% 50% 50%; }
-  50% { border-radius: 42% 58% 46% 54%; }
+  0%,
+  100% {
+    border-radius: 50% 50% 50% 50%;
+  }
+  50% {
+    border-radius: 42% 58% 46% 54%;
+  }
 }
 
 /* Utilidades de efectos visuales */

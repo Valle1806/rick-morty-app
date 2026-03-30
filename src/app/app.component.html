@@ -6,6 +6,7 @@
                 <a 
                 routerLink="/characters" 
                 routerLinkActive="text-[#97ce4c]" 
+                [routerLinkActiveOptions]="{ exact: true }"
                 class="hover:text-[#97ce4c] transition-colors">
                 Explorar
                 </a>
@@ -19,7 +20,7 @@
         </div>
     </header>
 
-    <div class="main-container">
+    <main class="main-container">
         <router-outlet />
-    </div>
+    </main>
 </div>
